@@ -1,0 +1,35 @@
+title: "&0&lMy Portfolio"
+size: 54
+
+items:
+  border:
+    slots: [0,1,2,3,4,5,6,7,8,45,46,47,48,50,51,52,53]
+    material: "PURPLE_STAINED_GLASS_PANE"
+    name: "&r"
+  
+  info:
+    slot: 4
+    material: "WRITABLE_BOOK"
+    name: "&e&lPortfolio Summary"
+    lore:
+      - "&7Total Positions: &e{total_positions}"
+      - "&7Total Invested: &e${total_invested}"
+      - "&7Current Value: &e${current_value}"
+      - "&7Profit/Loss: {profit_loss}"
+  
+  close-all:
+    slot: 49
+    material: "BARRIER"
+    name: "&c&lClose All Positions"
+    lore:
+      - "&7Close all open positions"
+      - "&7at current market prices."
+      - ""
+      - "&cThis action cannot be undone!"
+      - ""
+      - "&eClick to close all"
+  
+  back:
+    slot: 48
+    material: "ARROW"
+    name: "&cBack to Main Menu"

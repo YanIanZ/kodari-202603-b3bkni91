@@ -1,0 +1,70 @@
+title: "&0&lBroker Trading Platform"
+size: 54
+
+animation:
+  enabled: true
+  border-cycle:
+    - "LIGHT_BLUE_STAINED_GLASS_PANE"
+    - "CYAN_STAINED_GLASS_PANE"
+    - "BLUE_STAINED_GLASS_PANE"
+
+items:
+  border:
+    slots: [0,1,2,3,4,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53]
+    material: "LIGHT_BLUE_STAINED_GLASS_PANE"
+    name: "&r"
+  
+  trading:
+    slot: 20
+    material: "GOLD_INGOT"
+    name: "&e&lStart Trading"
+    lore:
+      - "&7Open a position on any asset"
+      - "&7and profit from price movements."
+      - ""
+      - "&eClick to open trading menu"
+    glow: true
+  
+  portfolio:
+    slot: 22
+    material: "WRITABLE_BOOK"
+    name: "&a&lMy Portfolio"
+    lore:
+      - "&7View your open positions"
+      - "&7and trading history."
+      - ""
+      - "&aActive Positions: &e{positions}"
+      - "&aTotal Value: &e${portfolio_value}"
+      - ""
+      - "&eClick to view portfolio"
+  
+  market:
+    slot: 24
+    material: "COMPASS"
+    name: "&b&lMarket Overview"
+    lore:
+      - "&7View real-time prices and"
+      - "&7market statistics."
+      - ""
+      - "&aMarket Status: &e{market_status}"
+      - ""
+      - "&eClick to view market"
+  
+  balance:
+    slot: 40
+    material: "SUNFLOWER"
+    name: "&6&lYour Balance"
+    lore:
+      - "&7Available: &e${balance}"
+      - "&7In Positions: &e${invested}"
+      - "&7Total Worth: &e${total_worth}"
+  
+  settings:
+    slot: 49
+    material: "REDSTONE_TORCH"
+    name: "&c&lSettings"
+    lore:
+      - "&7Configure your trading"
+      - "&7preferences."
+      - ""
+      - "&eClick to open settings"

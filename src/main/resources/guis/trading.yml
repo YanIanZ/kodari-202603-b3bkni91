@@ -1,0 +1,108 @@
+title: "&0&lTrading: {asset}"
+size: 45
+
+items:
+  border:
+    slots: [0,1,2,3,4,5,6,7,8,9,17,18,26,27,35,36,37,38,39,40,41,42,43,44]
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: "&r"
+  
+  asset-info:
+    slot: 4
+    material: "{asset_icon}"
+    name: "{asset_name}"
+    lore:
+      - "&7Current Price: &e${current_price}"
+      - "&7Base Price: &a${base_price}"
+      - "&7Change: {price_change}"
+      - ""
+      - "&7Buy Volume: &a{buy_volume}"
+      - "&7Sell Volume: &c{sell_volume}"
+    glow: true
+  
+  buy-1:
+    slot: 20
+    material: "LIME_CONCRETE"
+    name: "&a&lBUY - $10"
+    lore:
+      - "&7Open a long position"
+      - "&7Investment: &e$10"
+      - ""
+      - "&eClick to buy"
+  
+  buy-2:
+    slot: 21
+    material: "LIME_CONCRETE"
+    name: "&a&lBUY - $50"
+    lore:
+      - "&7Open a long position"
+      - "&7Investment: &e$50"
+      - ""
+      - "&eClick to buy"
+  
+  buy-3:
+    slot: 22
+    material: "LIME_CONCRETE"
+    name: "&a&lBUY - $100"
+    lore:
+      - "&7Open a long position"
+      - "&7Investment: &e$100"
+      - ""
+      - "&eClick to buy"
+  
+  buy-custom:
+    slot: 23
+    material: "LIME_DYE"
+    name: "&a&lBUY - Custom"
+    lore:
+      - "&7Enter custom amount"
+      - "&7in chat."
+      - ""
+      - "&eClick to input amount"
+  
+  sell-1:
+    slot: 29
+    material: "RED_CONCRETE"
+    name: "&c&lSELL - $10"
+    lore:
+      - "&7Open a short position"
+      - "&7Investment: &e$10"
+      - ""
+      - "&eClick to sell"
+  
+  sell-2:
+    slot: 30
+    material: "RED_CONCRETE"
+    name: "&c&lSELL - $50"
+    lore:
+      - "&7Open a short position"
+      - "&7Investment: &e$50"
+      - ""
+      - "&eClick to sell"
+  
+  sell-3:
+    slot: 31
+    material: "RED_CONCRETE"
+    name: "&c&lSELL - $100"
+    lore:
+      - "&7Open a short position"
+      - "&7Investment: &e$100"
+      - ""
+      - "&eClick to sell"
+  
+  sell-custom:
+    slot: 32
+    material: "RED_DYE"
+    name: "&c&lSELL - Custom"
+    lore:
+      - "&7Enter custom amount"
+      - "&7in chat."
+      - ""
+      - "&eClick to input amount"
+  
+  back:
+    slot: 40
+    material: "ARROW"
+    name: "&cBack to Main Menu"
+    lore:
+      - "&7Return to main menu"

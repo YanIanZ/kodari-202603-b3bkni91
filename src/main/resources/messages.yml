@@ -1,0 +1,34 @@
+commands:
+  reload: "&aConfiguration reloaded successfully!"
+  help:
+    - "&8&m                                    "
+    - "&e&lBroker Trading Commands"
+    - "&8&m                                    "
+    - "&e/broker &7- Open main menu"
+    - "&e/broker reload &7- Reload configuration"
+    - "&e/broker balance &7- Check your balance"
+    - "&e/broker market &7- View market status"
+    - "&8&m                                    "
+
+errors:
+  no-permission: "&cYou don't have permission!"
+  player-only: "&cThis command is player-only!"
+  invalid-amount: "&cInvalid amount! Must be between ${min} and ${max}"
+  market-closed: "&cMarket is closed! Opens Monday."
+  insufficient-funds: "&cInsufficient funds!"
+  no-position: "&cYou don't have this position!"
+  
+trading:
+  position-opened: "&a&lPOSITION OPENED"
+  position-opened-details:
+    - "&7Asset: &e{asset}"
+    - "&7Type: {type}"
+    - "&7Amount: &e${amount}"
+    - "&7Entry Price: &e${entry_price}"
+  
+  position-closed: "&c&lPOSITION CLOSED"
+  position-closed-details:
+    - "&7Asset: &e{asset}"
+    - "&7Exit Price: &e${exit_price}"
+    - "&7Profit/Loss: {profit_loss}"
+    - "&7Return: {return_percentage}"

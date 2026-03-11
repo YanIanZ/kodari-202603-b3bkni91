@@ -1,0 +1,46 @@
+debug: false
+
+economy:
+  enabled: true
+  starting-balance: 10000.0
+  currency-symbol: "$"
+
+market:
+  enabled: true
+  update-interval: 60
+  weekend-closed: true
+  opening-message: "&a&l[BROKER] &7Market is now &aOPEN &7for trading!"
+  closing-message: "&c&l[BROKER] &7Market is now &cCLOSED &7for the weekend."
+
+trading:
+  min-investment: 10.0
+  max-investment: 100000.0
+  leverage-enabled: true
+  max-leverage: 100
+  spread-percentage: 0.1
+  
+price-calculation:
+  base-volatility: 0.02
+  volume-impact: 0.0001
+  max-change-per-tick: 0.05
+
+gui:
+  update-interval: 20
+  animation-speed: 5
+
+announcements:
+  enabled: true
+  interval: 300
+  messages:
+    - "&e&l[BROKER] &7Trade assets: &aZhin&7, &bNanc&7, &6Fald"
+    - "&e&l[BROKER] &7Market is open &aMonday-Friday&7!"
+    - "&e&l[BROKER] &7Use &e/broker &7to start trading!"
+
+messages:
+  prefix: "&e&l[BROKER] &7"
+  no-permission: "&cYou don't have permission to use this!"
+  market-closed: "&cThe market is currently closed. Opens on Monday!"
+  insufficient-funds: "&cYou don't have enough money!"
+  trade-executed: "&aTrade executed successfully!"
+  position-opened: "&aPosition opened: &e{asset} &7x{amount} @ {price}"
+  position-closed: "&aPosition closed! Profit: &e{profit}"

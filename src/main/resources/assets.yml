@@ -1,0 +1,33 @@
+assets:
+  zhin:
+    display-name: "&a&lZhin"
+    symbol: "ZHN"
+    base-price: 100.0
+    description:
+      - "&7A stable currency backed by"
+      - "&7agricultural commodities."
+      - ""
+      - "&eVolatility: &aLow"
+    icon: "EMERALD"
+  
+  nanc:
+    display-name: "&b&lNanc"
+    symbol: "NNC"
+    base-price: 500.0
+    description:
+      - "&7Technology-sector backed asset"
+      - "&7with high growth potential."
+      - ""
+      - "&eVolatility: &6Medium"
+    icon: "DIAMOND"
+  
+  fald:
+    display-name: "&6&lFald"
+    symbol: "FLD"
+    base-price: 1000.0
+    description:
+      - "&7Precious metal-backed premium"
+      - "&7asset for serious investors."
+      - ""
+      - "&eVolatility: &cHigh"
+    icon: "GOLD_INGOT"

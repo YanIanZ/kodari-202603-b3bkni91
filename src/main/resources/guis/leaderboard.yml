@@ -1,0 +1,24 @@
+title: "&0&lLeaderboard"
+size: 54
+
+items:
+  border:
+    slots: [0,1,2,3,4,5,6,7,8,45,46,47,48,50,51,52,53]
+    material: "YELLOW_STAINED_GLASS_PANE"
+    name: "&r"
+
+  header:
+    slot: 4
+    material: "GOLDEN_HELMET"
+    name: "&e&l⭐ Leaderboard ⭐"
+    lore:
+      - "&7Left: Top Traders"
+      - "&7Right: Most Profit"
+      - ""
+      - "&7Updates every 10 seconds"
+      - "&7OP players are hidden"
+
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "&cBack to Main Menu"

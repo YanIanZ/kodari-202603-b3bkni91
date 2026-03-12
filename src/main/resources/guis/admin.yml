@@ -1,0 +1,21 @@
+title: "&0&lAdmin Panel"
+size: 54
+
+items:
+  border:
+    slots: [0,1,2,3,4,5,6,7,8,45,46,47,48,50,51,52,53]
+    material: "RED_STAINED_GLASS_PANE"
+    name: "&r"
+
+  info:
+    slot: 4
+    material: "COMMAND_BLOCK"
+    name: "&c&lAdmin Panel"
+    lore:
+      - "&7Manage player accounts"
+      - "&7and trading operations."
+
+  back:
+    slot: 49
+    material: "ARROW"
+    name: "&cBack to Main Menu"

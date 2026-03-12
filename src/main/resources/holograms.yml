@@ -1,0 +1,7 @@
+# Broker Hologram Configuration
+# Holograms are placed using: /broker hologram set <name> <type> [assetId] [interactive]
+# Types: LEADERBOARD_TRADERS, LEADERBOARD_PROFIT, ASSET_PRICE, MARKET_OVERVIEW
+# Do NOT manually add holograms here — use admin commands instead.
+# This file is managed automatically.
+
+holograms: {}

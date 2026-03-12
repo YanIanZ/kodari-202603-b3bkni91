@@ -72,10 +72,10 @@ public class PlayerData {
         return totalProfit - totalLoss;
     }
     
-    public double calculateTotalPnL(me.iyan.market.TradingManager tradingManager) {
+    public double calculateTotalPnL(me.iyan.market.TradingManager tradingMgr) {
         double unrealizedPnL = 0.0;
         for (Position position : positions) {
-            me.iyan.market.Asset asset = tradingManager.getAsset(position.getAssetId());
+            me.iyan.market.Asset asset = tradingMgr.getAsset(position.getAssetId());
             if (asset != null) {
                 unrealizedPnL += position.calculateProfit(asset.getPrice());
             }

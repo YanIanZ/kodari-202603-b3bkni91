@@ -9,8 +9,8 @@ market:
   enabled: true
   update-interval: 60
   weekend-closed: true
-  opening-message: "&a&l[BROKER] &7Market is now &aOPEN &7for trading!"
-  closing-message: "&c&l[BROKER] &7Market is now &cCLOSED &7for the weekend."
+  opening-message: "&#3FB950&l[BROKER] &#AAAAAA Market is now &#3FB950OPEN &#AAAAAA— trade safely!"
+  closing-message: "&#F85149&l[BROKER] &#AAAAAA Market is now &#F85149CLOSED &#AAAAAA— see you Monday!"
 
 trading:
   min-investment: 10.0
@@ -18,7 +18,7 @@ trading:
   leverage-enabled: true
   max-leverage: 100
   spread-percentage: 0.1
-  
+
 price-calculation:
   base-volatility: 0.02
   volume-impact: 0.0001
@@ -28,19 +28,21 @@ gui:
   update-interval: 20
   animation-speed: 5
 
+security:
+  trade-cooldown-ms: 1000
+  gui-cooldown-ms: 500
+  duplicate-window-ms: 2000
+
 announcements:
   enabled: true
   interval: 300
   messages:
-    - "&e&l[BROKER] &7Trade assets: &aZhin&7, &bNanc&7, &6Fald"
-    - "&e&l[BROKER] &7Market is open &aMonday-Friday&7!"
-    - "&e&l[BROKER] &7Use &e/broker &7to start trading!"
+    - "&#FFD700&l[BROKER] &#AAAAAA Trade assets: &#3FB950Zhin&#AAAAAA, &#58A6FFNanc&#AAAAAA, &#FFA500Fald"
+    - "&#FFD700&l[BROKER] &#AAAAAA Market is open &#3FB950Monday–Friday&#AAAAAA!"
+    - "&#FFD700&l[BROKER] &#AAAAAA Use &#58A6FF/broker &#AAAAAA to start trading!"
+    - "&#FFD700&l[BROKER] &#AAAAAA View price charts in-game: &#58A6FF/broker map <asset>"
 
-messages:
-  prefix: "&e&l[BROKER] &7"
-  no-permission: "&cYou don't have permission to use this!"
-  market-closed: "&cThe market is currently closed. Opens on Monday!"
-  insufficient-funds: "&cYou don't have enough money!"
-  trade-executed: "&aTrade executed successfully!"
-  position-opened: "&aPosition opened: &e{asset} &7x{amount} @ {price}"
-  position-closed: "&aPosition closed! Profit: &e{profit}"
+web:
+  enabled: false
+  port: 8080
+  auth-token: ""

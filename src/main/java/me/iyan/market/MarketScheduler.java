@@ -1,13 +1,13 @@
 package me.iyan.market;
 
-import lombok.Getter;
 import me.iyan.Broker;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
-@Getter
 public class MarketScheduler {
 
     private final Broker plugin;
@@ -22,9 +22,7 @@ public class MarketScheduler {
     }
 
     public void start() {
-        if (task != null) {
-            task.cancel();
-        }
+        if (task != null) task.cancel();
 
         FileConfiguration config = plugin.getFileManager().getConfig("setting.yml");
         long interval = config != null ? config.getLong("market.update-interval", 60) * 20L : 1200L;
@@ -38,19 +36,18 @@ public class MarketScheduler {
         if (!wasOpen && isOpen) {
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 FileConfiguration cfg = plugin.getFileManager().getConfig("setting.yml");
-                String msg = cfg != null ? cfg.getString("market.opening-message", "&aMarket is now OPEN!") : "&aMarket is now OPEN!";
+                String msg = cfg != null ? cfg.getString("market.opening-message", "&#3FB950&lMarket is now OPEN!") : "&#3FB950&lMarket is now OPEN!";
                 plugin.getServer().broadcastMessage(plugin.getMessageManager().colorize(msg));
             });
         } else if (wasOpen && !isOpen) {
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 FileConfiguration cfg = plugin.getFileManager().getConfig("setting.yml");
-                String msg = cfg != null ? cfg.getString("market.closing-message", "&cMarket is now CLOSED!") : "&cMarket is now CLOSED!";
+                String msg = cfg != null ? cfg.getString("market.closing-message", "&#F85149&lMarket is now CLOSED!") : "&#F85149&lMarket is now CLOSED!";
                 plugin.getServer().broadcastMessage(plugin.getMessageManager().colorize(msg));
             });
         }
 
         wasOpen = isOpen;
-
         if (!isOpen) return;
 
         FileConfiguration config = plugin.getFileManager().getConfig("setting.yml");
@@ -58,14 +55,14 @@ public class MarketScheduler {
         double volumeImpact = config != null ? config.getDouble("price-calculation.volume-impact", 0.0001) : 0.0001;
         double maxChange = config != null ? config.getDouble("price-calculation.max-change-per-tick", 0.05) : 0.05;
 
+        Map<String, Double> updatedPrices = new HashMap<>();
+
         for (Asset asset : plugin.getTradingManager().getAllAssets()) {
             asset.setPreviousPrice(asset.getPrice());
 
-            double volatility = baseVolatility;
             double netVolume = asset.getBuyVolume() - asset.getSellVolume();
             double volumeEffect = netVolume * volumeImpact;
-
-            double change = (random.nextGaussian() * volatility) + volumeEffect;
+            double change = (random.nextGaussian() * baseVolatility) + volumeEffect;
             change = Math.max(-maxChange, Math.min(maxChange, change));
 
             double newPrice = asset.getPrice() * (1 + change);
@@ -76,9 +73,19 @@ public class MarketScheduler {
 
             asset.setBuyVolume(asset.getBuyVolume() * 0.9);
             asset.setSellVolume(asset.getSellVolume() * 0.9);
+
+            updatedPrices.put(asset.getId(), newPrice);
         }
 
         plugin.getSecurityManager().clearOldTransactionRecords();
+
+        Map<String, Double> finalPrices = updatedPrices;
+        plugin.getNindyAPI().getAddonManager().firePriceUpdate(finalPrices);
+
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            plugin.getHologramManager().updateAll();
+            plugin.getMapChartManager().invalidateAll();
+        });
     }
 
     public void stop() {
@@ -87,6 +94,4 @@ public class MarketScheduler {
             task = null;
         }
     }
-
-
 }

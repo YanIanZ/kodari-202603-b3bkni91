@@ -3,21 +3,22 @@ version: 1.0.0
 main: me.iyan.Broker
 api-version: '1.21'
 author: iYan
-description: A sophisticated forex-style trading plugin with dynamic markets
+description: Sophisticated forex-style trading platform with live charts, web dashboard, and addon API
 
 softdepend:
   - Vault
   - PlaceholderAPI
+  - FancyHolograms
 
 permissions:
   broker.admin:
-    description: Full admin access to Broker
+    description: Full admin access
     default: op
   broker.use:
     description: Basic trading access
     default: true
   broker.trade:
-    description: Ability to trade assets
+    description: Execute trades
     default: true
   broker.portfolio:
     description: View portfolio
@@ -27,4 +28,4 @@ commands:
   broker:
     description: Main broker command
     usage: /<command>
-    aliases: [trade, trading, br]
+    aliases: [market, trading]
